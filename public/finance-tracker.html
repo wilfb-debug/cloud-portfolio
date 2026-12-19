@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Tracker Case Study | Wilfred Ballo</title>
+  <meta name="description" content="Case study: Re-architecting a local Python CLI into a serverless Google Cloud Run microservice with Cloud Firestore, Secret Manager, Cloud Build, and Terraform.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Wilfred Ballo</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="finance-tracker.html">Finance Tracker</a>
+        <a href="upview-media.html">Upview Media</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Case Study 01 · Cloud and Solutions Engineering</p>
+        <h1>Personal Finance Tracker, re-architecting a local CLI into a serverless <span class="accent-blue">Google Cloud</span> microservice</h1>
+        <p class="lead">
+          Evolving a zero-dependency Python command line tracker into a containerized FastAPI microservice on Google Cloud Run, backed by Cloud Firestore, secured with Secret Manager, and codified with Terraform.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="https://github.com/wilfb-debug/Project-1-Personal-Finance-Tracker" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+          <a class="btn btn-secondary" href="index.html">Back to Home</a>
+        </div>
+        <div class="tag-list" aria-label="Technology stack">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Pydantic</span>
+          <span class="tag">Pytest</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Google Cloud Run</span>
+          <span class="tag">Cloud Firestore</span>
+          <span class="tag">Secret Manager</span>
+          <span class="tag">Artifact Registry</span>
+          <span class="tag">Cloud Build</span>
+          <span class="tag">Terraform</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="two-col-grid">
+          <article class="project-card" style="margin-bottom:0;">
+            <p class="eyebrow">01 · Problem</p>
+            <h2>Business and Engineering Challenge</h2>
+            <p class="lead" style="margin-bottom:0;font-size:0.96rem;">
+              Local command line tools backed by flat JSON files work well for a single user on one machine, but they cannot support concurrent API consumers, centralised auditability, automated deployments, or strong security controls. The objective was to evolve an existing zero dependency Python finance tracker into a cloud microservice, while keeping idle compute cost at £0 and making the infrastructure reproducible with Infrastructure as Code.
+            </p>
+          </article>
+
+          <article class="project-card" style="margin-bottom:0;">
+            <p class="eyebrow">02 · Solution</p>
+            <h2>What I Built</h2>
+            <p class="lead" style="margin-bottom:0;font-size:0.96rem;">
+              Phase 1 was a local Python CLI, <code>main.py</code> and <code>storage.py</code>, storing transactions in a JSON file. Phase 2 re-architected it as a FastAPI REST microservice on Google Cloud Run, backed by Cloud Firestore.
+            </p>
+            <div class="pipeline-strip" aria-label="Delivery flow" style="margin-top:1.25rem;margin-bottom:0;">
+              <span class="step">Phase 1: JSON CLI</span>
+              <span>&rarr;</span>
+              <span class="step">Phase 2: FastAPI</span>
+              <span>&rarr;</span>
+              <span class="step">Cloud Run + Firestore</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Architectural Decisions and Trade Offs</h2>
+          <p>Choices balanced around cost control, least-privilege security, and operational simplicity.</p>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="detail-card">
+            <p class="eyebrow">Compute</p>
+            <h3>Google Cloud Run v2 over always on VMs or GKE</h3>
+            <p>
+              Serverless containers with <code>min_instance_count 0</code> and <code>max_instance_count 3</code>. This removes baseline compute charges when idle, and caps unexpected traffic spikes.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <p class="eyebrow">Persistence</p>
+            <h3>Cloud Firestore Native Mode over Cloud SQL</h3>
+            <p>
+              Serverless NoSQL document storage for transaction records, income and expense, avoiding fixed relational instance costs and schema migration overhead for lightweight JSON payloads.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <p class="eyebrow">Security and Identity</p>
+            <h3>Least privilege IAM and Secret Manager</h3>
+            <p>
+              A dedicated runtime service account, <code>finance-tracker-sa</code>, scoped strictly to <code>roles/datastore.user</code> and <code>roles/secretmanager.secretAccessor</code>. The API key is injected at runtime from Secret Manager, never baked into the container image or committed to source control, and verified with constant time comparison, <code>hmac.compare_digest</code>, to prevent timing attacks. The <code>/health</code> endpoint stays unauthenticated for liveness probes. The data endpoints, <code>POST /transactions</code>, <code>GET /transactions</code>, and <code>GET /summary</code>, require the <code>X-API-Key</code> header.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <p class="eyebrow">CI/CD and IaC Harmony</p>
+            <h3>Cloud Build plus Terraform</h3>
+            <p>
+              <code>cloudbuild.yaml</code> enforces a pytest quality gate before building a hardened Docker image tagged with the commit SHA, pushing it to Artifact Registry in <code>europe-west2</code>, and deploying a new Cloud Run revision. Terraform, in the <code>terraform/</code> folder, codifies the main Google Cloud resources, including the service account, IAM roles, Secret Manager, Artifact Registry, and Cloud Run autoscaling guardrails. Terraform uses <code>lifecycle ignore_changes</code> on container image tags and provider managed scaling metadata, so Cloud Build deployments and Terraform state stay in sync and do not trigger false drift.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none;">
+      <div class="container">
+        <div class="four-col-grid" style="grid-template-columns:1fr;">
+          <article class="project-card" style="margin-bottom:0;">
+            <p class="eyebrow">03 · Results</p>
+            <h2>Outcome</h2>
+            <ul style="color:var(--text-muted);padding-left:1.2rem;margin:0.75rem 0 0;">
+              <li>Idle compute cost is £0, because Cloud Run scales to zero, with a 3 instance ceiling to prevent runaway cost.</li>
+              <li style="margin-top:0.45rem;">Every push to main runs the test suite first, then builds, pushes, and deploys. Bad code is stopped before production.</li>
+              <li style="margin-top:0.45rem;">Secrets are not in code or in the image. Access is least privilege, through one dedicated service account.</li>
+              <li style="margin-top:0.45rem;">The original CLI is still in the repo, so the evolution from local tool to cloud service is clear to read.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="two-col-grid" style="margin-top:1.5rem;">
+          <article class="info-box">
+            <span class="info-box-label">04 · What I Learned</span>
+            <ul>
+              <li>How to choose serverless compute and storage to control cost, not just to make something work.</li>
+              <li>How IAM, service accounts, and Secret Manager work together in a real deployment.</li>
+              <li>How CI/CD and Terraform can conflict, and how lifecycle rules stop false drift.</li>
+              <li>How to explain trade offs in business terms: cost, security, and operational effort, not just technology names.</li>
+            </ul>
+          </article>
+
+          <article class="info-box">
+            <span class="info-box-label">05 · Future Improvements</span>
+            <ul>
+              <li>Add monitoring, alerting, and a budget alert.</li>
+              <li>Add a simple web front end with proper user login, using fake demo data for any public demo.</li>
+              <li>Add a monthly summary view, then a simple ML step to predict next month's spending from my own data.</li>
+              <li>Keep studying for Associate Cloud Engineer, then Professional Cloud Architect.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card-footer" style="margin-top:2rem;">
+          <a class="btn btn-primary" href="https://github.com/wilfb-debug/Project-1-Personal-Finance-Tracker" target="_blank" rel="noopener noreferrer">Open GitHub Repository &rarr;</a>
+          <a class="btn btn-secondary" href="upview-media.html">Next: Upview Media Case Study &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Wilfred Ballo · St Helens, UK</span>
+      <span><a href="index.html">Home</a> · <a href="about.html">About</a></span>
+    </div>
+  </footer>
+</body>
+</html>

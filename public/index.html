@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wilfred Ballo | Technical Sales Engineer Moving Into Google Cloud</title>
+  <meta name="description" content="Cloud engineering portfolio of Wilfred Ballo. Technical sales engineer building serverless services, CI/CD pipelines, and Terraform infrastructure on Google Cloud.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Wilfred Ballo</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="finance-tracker.html">Finance Tracker</a>
+        <a href="upview-media.html">Upview Media</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">St Helens, UK · Google Cloud Digital Leader</p>
+          <h1>Technical sales engineer building <span class="accent-blue">Google Cloud</span> systems.</h1>
+          <p class="lead">More than 7 years translating customer problems into technical solutions. Now building containerized APIs, automated delivery pipelines, and Terraform infrastructure on Google Cloud.</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="#projects">View Top Projects</a>
+            <a class="btn btn-secondary" href="about.html">About &amp; Roadmap</a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="stat-value">7+ Years</span><span class="stat-label">Technical sales &amp; customer solutions</span></div>
+            <div><span class="stat-value">GCP CDL</span><span class="stat-label">Passed July 2026</span></div>
+            <div><span class="stat-value">Target Roles</span><span class="stat-label">Cloud, Solutions &amp; Customer Engineer</span></div>
+          </div>
+        </div>
+
+        <aside class="arch-card" aria-label="Google Cloud architecture diagram">
+          <p class="arch-title">What Runs Where</p>
+          <p class="arch-subtitle">Project services feeding into Google Cloud Run</p>
+          <div class="arch-diagram">
+            <div class="arch-row">
+              <div class="arch-node"><span class="arch-node-title">Finance Tracker</span><span class="arch-node-sub">FastAPI · X-API-Key</span></div>
+              <div class="arch-node"><span class="arch-node-title">Upview Media</span><span class="arch-node-sub">Cloud Storage &amp; workers</span></div>
+            </div>
+            <svg class="arch-connectors" viewBox="0 0 320 40" fill="none" aria-hidden="true"><path d="M80 0 C80 20, 160 16, 160 40" stroke="#34d399" stroke-width="2" /><path d="M240 0 C240 20, 160 16, 160 40" stroke="#60a5fa" stroke-width="2" /></svg>
+            <div class="arch-node arch-node-run"><span class="arch-node-title">Google Cloud Run</span><span class="arch-node-sub">Serverless compute · Scale to zero</span></div>
+            <svg class="arch-connectors" viewBox="0 0 320 40" fill="none" aria-hidden="true"><path d="M160 0 C160 22, 80 18, 80 40" stroke="#34d399" stroke-width="2" /><path d="M160 0 C160 22, 240 18, 240 40" stroke="#60a5fa" stroke-width="2" /></svg>
+            <div class="arch-row">
+              <div class="arch-node arch-node-blue"><span class="arch-node-title">Cloud Firestore</span><span class="arch-node-sub">Structured transaction data</span></div>
+              <div class="arch-node arch-node-blue"><span class="arch-node-title">Cloud Storage</span><span class="arch-node-sub">Raw &amp; delivery buckets</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header"><h2>Top Projects</h2><p>Selected builds showing architecture, security, and operational trade-offs.</p></div>
+
+        <article class="project-card">
+          <div class="card-top">
+            <div><p class="eyebrow">Project 01 · Serverless API &amp; Terraform IaC</p><h3>Personal Finance Tracker</h3></div>
+            <span class="badge badge-green">GCP + Terraform</span>
+          </div>
+          <p class="lead">Re-built a local Python CLI into a containerized FastAPI microservice on Google Cloud Run, backed by Cloud Firestore and codified with Terraform.</p>
+          <div class="pipeline-strip" aria-label="Deployment pipeline">
+            <span class="step">GitHub Push</span><span>&rarr;</span><span class="step">Cloud Build (pytest)</span><span>&rarr;</span><span class="step">Artifact Registry</span><span>&rarr;</span><span class="step">Cloud Run (0–3 instances)</span>
+          </div>
+          <div class="four-col-grid">
+            <div class="info-box"><span class="info-box-label">What It Is</span><p>A REST API for logging income, expenses, and category summaries, evolved from a local JSON CLI tool.</p></div>
+            <div class="info-box"><span class="info-box-label">Why I Made It</span><p>To move beyond single-machine JSON storage and apply least-privilege IAM, CI/CD, and IaC on Google Cloud.</p></div>
+            <div class="info-box"><span class="info-box-label">What I Built</span><p>FastAPI service on Cloud Run, Firestore persistence, Secret Manager key injection, Cloud Build pipeline, and Terraform config.</p></div>
+            <div class="info-box"><span class="info-box-label">Future Improvements</span><p>Add monitoring and budget alerts, a simple web front end with user login, monthly summaries, and spend prediction.</p></div>
+          </div>
+          <div class="card-footer">
+            <a class="btn btn-primary" href="finance-tracker.html">Read Full Case Study</a>
+            <a href="https://github.com/wilfb-debug/Project-1-Personal-Finance-Tracker" target="_blank" rel="noopener noreferrer">View Source on GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top">
+            <div><p class="eyebrow">Project 02 · Cloud Storage and Serverless Media Delivery</p><h3>Upview Media on Google Cloud</h3></div>
+            <span class="badge badge-green">GCP Storage + Cloud Run</span>
+          </div>
+          <p class="lead">Cloud storage and delivery workflow separating raw uploads from processed delivery files with scoped IAM access.</p>
+          <div class="four-col-grid">
+            <div class="info-box"><span class="info-box-label">What It Is</span><p>A Google Cloud media storage and delivery workflow built around Cloud Storage buckets and serverless compute.</p></div>
+            <div class="info-box"><span class="info-box-label">Why I Made It</span><p>To replace manual local file transfers with isolated raw and delivery paths and scoped permissions.</p></div>
+            <div class="info-box"><span class="info-box-label">What I Built</span><p>Bucket separation for raw uploads and delivery outputs, scoped service account access, and Cloud Run worker design.</p></div>
+            <div class="info-box"><span class="info-box-label">Future Improvements</span><p>Add automated thumbnail generation, time-limited signed URLs, lifecycle policies, and Terraform IaC.</p></div>
+          </div>
+          <div class="card-footer">
+            <a class="btn btn-secondary" href="upview-media.html">Read Case Study</a>
+            <span>Private commercial repository · <a href="about.html">About &amp; Roles &rarr;</a></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header"><h2>Skills Tied to Real Project Use</h2><p>Tools applied directly in working repositories and cloud designs.</p></div>
+        <div class="skill-list">
+          <div class="skill-row"><span class="skill-name">Google Cloud Run</span><span class="skill-proof">Deployed containerized FastAPI service in europe-west2 with scale-to-zero and a 3-instance ceiling.</span></div>
+          <div class="skill-row"><span class="skill-name">IAM &amp; Secret Manager</span><span class="skill-proof">Created dedicated service account finance-tracker-sa with datastore.user and secretmanager.secretAccessor roles.</span></div>
+          <div class="skill-row"><span class="skill-name">Cloud Build &amp; Artifact Registry</span><span class="skill-proof">Configured cloudbuild.yaml to run pytest before building and pushing COMMIT_SHA container images.</span></div>
+          <div class="skill-row"><span class="skill-name">Terraform (IaC)</span><span class="skill-proof">Codified Cloud Run, IAM, Secret Manager, and Artifact Registry with lifecycle ignore_changes rules.</span></div>
+          <div class="skill-row"><span class="skill-name">Python &amp; FastAPI</span><span class="skill-proof">Built REST endpoints with constant-time X-API-Key checks, open /health probes, and automated pytest suites.</span></div>
+          <div class="skill-row"><span class="skill-name">Technical Discovery</span><span class="skill-proof">More than 7 years scoping customer problems and mapping practical technical solutions.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header"><h2>Certifications &amp; Study Path</h2><p>Focused on Google Cloud engineering and architecture.</p></div>
+        <div class="cert-grid">
+          <div class="cert-card active"><span class="badge badge-green">Passed · July 2026</span><h3 style="margin-top:0.75rem;">Google Cloud Digital Leader</h3><p class="lead" style="margin-bottom:0;font-size:0.92rem;">Validated core cloud concepts, Google Cloud products, security fundamentals, and business value alignment.</p></div>
+          <div class="cert-card"><span class="badge badge-amber">Studying Now</span><h3 style="margin-top:0.75rem;">Associate Cloud Engineer</h3><p class="lead" style="margin-bottom:0;font-size:0.92rem;">Hands-on practice deploying applications, managing IAM permissions, networking, and monitoring GCP workloads.</p></div>
+          <div class="cert-card"><span class="badge">Next Target</span><h3 style="margin-top:0.75rem;">Professional Cloud Architect</h3><p class="lead" style="margin-bottom:0;font-size:0.92rem;">Designing resilient, secure, cost-aware systems on Google Cloud before advancing toward machine learning.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-header"><h2>Source Code</h2><p>Public repository for the Personal Finance Tracker build.</p></div>
+        <div class="button-row" style="margin-bottom:0;">
+          <a class="btn btn-primary" href="https://github.com/wilfb-debug/Project-1-Personal-Finance-Tracker" target="_blank" rel="noopener noreferrer">Finance Tracker on GitHub &rarr;</a>
+          <a class="btn btn-secondary" href="about.html">About &amp; Target Roles</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-row"><span>Wilfred Ballo · St Helens, UK</span><span>Built with static HTML, CSS, and JavaScript for Firebase Hosting</span></div></footer>
+</body>
+</html>

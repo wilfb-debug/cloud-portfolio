@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upview Media on Google Cloud | Wilfred Ballo</title>
+  <meta name="description" content="Cloud storage and serverless media workflow architecture for Upview Media on Google Cloud.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Wilfred Ballo</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="finance-tracker.html">Finance Tracker</a>
+        <a href="upview-media.html" aria-current="page">Upview Media</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Project 02 · Cloud Storage and Serverless Media Delivery</p>
+        <h1>Upview Media on <span class="accent-blue">Google Cloud</span></h1>
+        <p class="lead">A cloud-backed media storage and delivery workflow separating raw asset uploads from processed delivery files to control cost and access.</p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="finance-tracker.html">View Finance Tracker Case Study</a>
+          <a class="btn btn-secondary" href="index.html">Back to Home</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="two-col-grid">
+          <article class="project-card" style="margin-bottom:0;">
+            <p class="eyebrow">01 · Challenge</p>
+            <h2>Why Cloud Storage and Serverless Compute</h2>
+            <p class="lead" style="margin-bottom:0;font-size:0.96rem;">Handling large media files locally creates manual transfer bottlenecks and weak access boundaries. Moving storage and processing onto Google Cloud keeps idle compute costs low while giving clear separation between raw uploads and finished delivery files.</p>
+          </article>
+
+          <article class="project-card" style="margin-bottom:0;">
+            <p class="eyebrow">02 · Architecture</p>
+            <h2>What I Built and Scoped</h2>
+            <p class="lead" style="margin-bottom:0.85rem;font-size:0.96rem;">Distinct Cloud Storage buckets for raw uploads and processed delivery outputs, paired with scoped service account permissions and serverless Cloud Run workers.</p>
+            <div class="pipeline-strip" aria-label="Media workflow">
+              <span class="step">Raw Upload Bucket</span><span>&rarr;</span><span class="step">Cloud Run Worker</span><span>&rarr;</span><span class="step">Delivery Bucket</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header"><h2>Architectural Decisions and Trade Offs</h2><p>Designed around cost control, scoped permissions, and modular growth.</p></div>
+        <div class="two-col-grid">
+          <article class="detail-card"><h4>Bucket Separation</h4><p>Separate buckets for raw uploads and processed delivery files keep source assets isolated from finished outputs.</p></article>
+          <article class="detail-card"><h4>Scoped IAM</h4><p>Read and write access stays restricted to dedicated service accounts with least-privilege roles.</p></article>
+          <article class="detail-card"><h4>Serverless Workers</h4><p>Cloud Run handles bursty processing tasks without paying for idle servers around the clock.</p></article>
+          <article class="detail-card"><h4>Planned Next Steps</h4><p>Add automated thumbnail generation, time-limited signed URLs, storage lifecycle policies, and Terraform definitions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none;">
+      <div class="container">
+        <div class="card-footer" style="margin-top:0;border-top:none;padding-top:0;">
+          <a class="btn btn-primary" href="about.html">Next: About Me &rarr;</a>
+          <a class="btn btn-secondary" href="index.html">Back to Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-row"><span>Wilfred Ballo · St Helens, UK</span><span><a href="index.html">Home</a> · <a href="finance-tracker.html">Finance Tracker</a></span></div></footer>
+</body>
+</html>
