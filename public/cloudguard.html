@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudGuard Case Study | Wilfred Ballo</title>
+  <meta name="description" content="Case study for CloudGuard, a serverless Google Cloud governance and cost-visibility scanner built with Python, Cloud Run, Cloud Asset Inventory, and BigQuery.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Wilfred Ballo</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="finance-tracker.html">Finance Tracker</a>
+        <a href="upview-media.html">Upview Media</a>
+        <a href="cloudguard.html" aria-current="page">CloudGuard</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Case Study 03 · Cloud Governance &amp; Cost Visibility</p>
+        <h1>CloudGuard on Google Cloud</h1>
+        <p class="lead">An automated daily inspector that scans Google Cloud resources for security risks and wasted spend, then writes findings to BigQuery.</p>
+
+        <div class="pipeline-strip" aria-label="Governance pipeline">
+          <span class="step">Cloud Scheduler</span><span>&rarr;</span><span class="step">Cloud Run (/scan)</span><span>&rarr;</span><span class="step">Cloud Asset Inventory</span><span>&rarr;</span><span class="step">BigQuery</span>
+        </div>
+
+        <div class="four-col-grid">
+          <div class="info-box"><span class="info-box-label">What It Is</span><p>A serverless safety and cost checker built with Python (Flask) that audits project resources on a schedule.</p></div>
+          <div class="info-box"><span class="info-box-label">Why I Built It</span><p>To catch exposed VMs, overly open firewalls, missing labels, and unattached disks before they become security or billing issues.</p></div>
+          <div class="info-box"><span class="info-box-label">IAM &amp; Security</span><p>Uses least-privilege permissions: read-only asset inspection plus scoped BigQuery write/job access.</p></div>
+          <div class="info-box"><span class="info-box-label">Cost Control</span><p>Live Cloud Run endpoint was taken offline after testing to avoid idle spend; GitHub holds screenshots and run evidence.</p></div>
+        </div>
+
+        <div class="button-row" style="margin-top:1.5rem;">
+          <a class="btn btn-primary" href="https://github.com/wilfb-debug/cloudguard-gcp-governance" target="_blank" rel="noopener noreferrer">View Source on GitHub &rarr;</a>
+          <a class="btn btn-secondary" href="index.html#projects">Back to Projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-row"><span>Wilfred Ballo · St Helens, UK</span><span>Built with static HTML, CSS, and JavaScript for Firebase Hosting</span></div></footer>
+</body>
+</html>

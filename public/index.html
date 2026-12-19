@@ -15,10 +15,11 @@
     <div class="container nav-bar">
       <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Wilfred Ballo</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+     <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
         <a href="index.html" aria-current="page">Home</a>
         <a href="finance-tracker.html">Finance Tracker</a>
         <a href="upview-media.html">Upview Media</a>
+        <a href="cloudguard.html">CloudGuard</a>
         <a href="about.html">About</a>
       </nav>
     </div>
@@ -102,6 +103,27 @@
           <div class="card-footer">
             <a class="btn btn-secondary" href="upview-media.html">Read Case Study</a>
             <span>Private commercial repository · <a href="about.html">About &amp; Roles &rarr;</a></span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top">
+            <div><p class="eyebrow">Project 03 · Cloud Governance &amp; Cost Visibility</p><h3>CloudGuard on Google Cloud</h3></div>
+            <span class="badge badge-green">Cloud Run + BigQuery</span>
+          </div>
+          <p class="lead">An automated daily inspector for Google Cloud that scans project resources for security risks and wasted spend, logging findings to BigQuery.</p>
+          <div class="pipeline-strip" aria-label="Governance pipeline">
+            <span class="step">Cloud Scheduler</span><span>&rarr;</span><span class="step">Cloud Run (/scan)</span><span>&rarr;</span><span class="step">Cloud Asset Inventory</span><span>&rarr;</span><span class="step">BigQuery</span>
+          </div>
+          <div class="four-col-grid">
+            <div class="info-box"><span class="info-box-label">What It Is</span><p>A serverless safety and cost checker built with Python (Flask) that runs daily to audit Google Cloud resources.</p></div>
+            <div class="info-box"><span class="info-box-label">Why I Made It</span><p>To catch accidental security mistakes—like public VMs or open firewalls—and spot unattached disks wasting money.</p></div>
+            <div class="info-box"><span class="info-box-label">What I Built</span><p>Scheduled Cloud Run scanner, Cloud Asset Inventory integration, custom rule checks, and least-privilege IAM logging to BigQuery.</p></div>
+            <div class="info-box"><span class="info-box-label">Status &amp; Cost Control</span><p>Live endpoint taken offline after testing to avoid idle cloud costs; full run evidence and screenshots are documented in GitHub.</p></div>
+          </div>
+          <div class="card-footer">
+            <a class="btn btn-primary" href="https://github.com/wilfb-debug/cloudguard-gcp-governance" target="_blank" rel="noopener noreferrer">View Source on GitHub &rarr;</a>
+            <span>Read-only IAM · 41 passing tests</span>
           </div>
         </article>
       </div>
